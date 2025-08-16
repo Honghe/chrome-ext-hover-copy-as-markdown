@@ -160,7 +160,12 @@ class ElementHighlighter {
     // TurndownService is already loaded via the injected script
     if (typeof TurndownService !== 'undefined') {
       try {
-        let turndownService = new TurndownService();
+        let turndownService = new TurndownService({
+            hr: '---',
+            headingStyle: 'atx',
+            bulletListMarker: '-',
+            codeBlockStyle: 'fenced'
+        });
         let markdown = turndownService.turndown(this.currentElement.outerHTML);
 
         navigator.clipboard.writeText(markdown).then(() => {
