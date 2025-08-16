@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Element as Markdown",
+  "description": "Copy selected HTML element as Markdown",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["turndown.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
