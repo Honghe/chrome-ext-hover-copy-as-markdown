@@ -1,4 +1,5 @@
 // Content script for hover element highlighting and copying as Markdown
+import TurndownService from 'turndown';
 
 class ElementHighlighter {
   constructor() {
@@ -157,31 +158,25 @@ class ElementHighlighter {
       return;
     }
 
-    // TurndownService is already loaded via the injected script
-    if (typeof TurndownService !== 'undefined') {
-      try {
-        let turndownService = new TurndownService({
+    try {
+      const turndownService = new TurndownService({
             hr: '---',
             headingStyle: 'atx',
             bulletListMarker: '-',
             codeBlockStyle: 'fenced'
         });
-        let markdown = turndownService.turndown(this.currentElement.outerHTML);
+      const markdown = turndownService.turndown(this.currentElement.outerHTML);
 
-        navigator.clipboard.writeText(markdown).then(() => {
-          console.log("Copied as Markdown:", markdown);
-          this.showSuccessMessage();
-        }).catch(err => {
-          console.error("Failed to copy to clipboard:", err);
-          alert("Failed to copy to clipboard");
-        });
-      } catch (error) {
-        console.error("Error converting to markdown:", error);
-        alert("Error converting to markdown");
-      }
-    } else {
-      console.error("TurndownService not available");
-      alert("Error: TurndownService not loaded");
+      navigator.clipboard.writeText(markdown).then(() => {
+        console.log("Copied as Markdown:", markdown);
+        this.showSuccessMessage();
+      }).catch(err => {
+        console.error("Failed to copy to clipboard:", err);
+        alert("Failed to copy to clipboard");
+      });
+    } catch (error) {
+      console.error("Error converting to markdown:", error);
+      alert("Error converting to markdown");
     }
   }
 

@@ -20,12 +20,21 @@ A Chrome extension that allows you to visually select and copy any HTML element 
 
 ## Installation
 
-### From Source
+### Development Setup
 1. Clone or download this repository
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable "Developer mode" (toggle in top-right corner)
-4. Click "Load unpacked" and select the extension folder
-5. The extension icon will appear in your browser toolbar
+2. Install dependencies: `npm install`
+3. Build the extension: `npm run build`
+4. The built extension will be in the `dist/` folder
+
+### Load in Chrome
+1. Open Chrome and go to `chrome://extensions/`
+2. Enable "Developer mode" (toggle in top-right corner)
+3. Click "Load unpacked" and select the `dist` folder
+4. The extension icon will appear in your browser toolbar
+
+### Development
+- Run `npm run dev` for development with file watching
+- Run `npm run build` for production build
 
 ## Usage Examples
 
@@ -44,12 +53,25 @@ A Chrome extension that allows you to visually select and copy any HTML element 
 ## File Structure
 
 ```
-├── manifest.json       # Extension configuration
-├── background.js       # Extension icon click handler
-├── content.js         # Main highlighting and copy functionality
-├── turndown.js        # HTML-to-Markdown conversion library
-└── README.md          # This file
+├── src/
+│   ├── background.js      # Extension icon click handler
+│   └── content.js         # Main highlighting and copy functionality
+├── scripts/
+│   └── build.js          # Build script for copying manifest
+├── dist/                 # Built extension (generated)
+├── manifest.json         # Extension configuration
+├── package.json          # Node.js dependencies and scripts
+├── vite.config.js        # Vite build configuration
+└── README.md             # This file
 ```
+
+## Development
+
+- **Modern ES Modules**: Uses Vite for building and bundling
+- **Hot Reload**: Development mode with file watching
+- **TypeScript Support**: Ready for TypeScript if needed
+- **Source Maps**: Debugging support with source maps
+- **NPM Packages**: Uses npm package for Turndown instead of CDN
 
 ## Contributing
 

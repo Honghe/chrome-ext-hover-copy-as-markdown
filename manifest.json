@@ -16,11 +16,5 @@
   },
   "background": {
     "service_worker": "background.js"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": ["turndown.js"],
-      "matches": ["<all_urls>"]
-    }
-  ]
+  }
 }
