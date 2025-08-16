@@ -56,12 +56,14 @@ A Chrome extension that allows you to visually select and copy any HTML element 
 ├── src/
 │   ├── background.js      # Extension icon click handler
 │   └── content.js         # Main highlighting and copy functionality
-├── scripts/
-│   └── build.js          # Build script for copying manifest
 ├── dist/                 # Built extension (generated)
+│   ├── background.js
+│   ├── content.js
+│   └── manifest.json
 ├── manifest.json         # Extension configuration
 ├── package.json          # Node.js dependencies and scripts
 ├── vite.config.js        # Vite build configuration
+├── .gitignore            # Git ignore rules
 └── README.md             # This file
 ```
 
