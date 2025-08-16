@@ -1,24 +1,18 @@
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({
-    id: "copyAsMarkdown",
-    title: "Copy element as Markdown",
-    contexts: ["all"]
-  });
-});
-
-chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === "copyAsMarkdown") {
-    // First inject Turndown library, then send message to content script
+// Handle extension icon click
+chrome.action.onClicked.addListener((tab) => {
+  // Inject Turndown library and content script
+  chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    files: ["turndown.js"]
+  }).then(() => {
     chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      files: ["turndown.js"]
+      files: ["content.js"]
     }).then(() => {
-      chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        files: ["content.js"]
-      }).then(() => {
-        chrome.tabs.sendMessage(tab.id, { action: "copyAsMarkdown" });
-      });
+      // Start highlighting mode
+      chrome.tabs.sendMessage(tab.id, { action: "startHighlighting" });
     });
-  }
+  }).catch(error => {
+    console.error('Failed to inject scripts:', error);
+  });
 });

@@ -6,12 +6,14 @@
   "permissions": [
     "activeTab",
     "scripting",
-    "contextMenus",
     "clipboardWrite"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
+  "action": {
+    "default_title": "Start element highlighting"
+  },
   "background": {
     "service_worker": "background.js"
   },
