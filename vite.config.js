@@ -19,26 +19,30 @@ const copyManifest = () => {
   }
 }
 
-export default defineConfig({
-  plugins: [copyManifest()],
-  build: {
-    outDir: 'dist',
-    rollupOptions: {
-      input: {
-        background: resolve(__dirname, 'src/background.js'),
-        content: resolve(__dirname, 'src/content.js'),
+export default defineConfig(({ mode }) => {
+  const isDevelopment = mode === 'development';
+  
+  return {
+    plugins: [copyManifest()],
+    build: {
+      outDir: 'dist',
+      rollupOptions: {
+        input: {
+          background: resolve(__dirname, 'src/background.js'),
+          content: resolve(__dirname, 'src/content.js'),
+        },
+        output: {
+          entryFileNames: '[name].js',
+          chunkFileNames: '[name].js',
+          assetFileNames: '[name].[ext]'
+        }
       },
-      output: {
-        entryFileNames: '[name].js',
-        chunkFileNames: '[name].js',
-        assetFileNames: '[name].[ext]'
-      }
+      target: 'esnext',
+      minify: false,
+      sourcemap: isDevelopment
     },
-    target: 'esnext',
-    minify: false,
-    sourcemap: true
-  },
-  define: {
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development')
+    define: {
+      'process.env.NODE_ENV': JSON.stringify(mode === 'development' ? 'development' : 'production')
+    }
   }
 })
